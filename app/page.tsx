@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useLanguage } from './components/LanguageContext'
-import { AccentButton, SiteFooter, SiteHeader, TESTFLIGHT_URL } from './components/SiteChrome'
+import { AccentButton, SiteFooter, SiteHeader, APP_STORE_URL } from './components/SiteChrome'
 import {
   AccountSplitsCard,
   BalanceCard,
@@ -24,9 +24,9 @@ const copy = {
       eyebrow: 'Personal finance for iPhone',
       title: ['Know where your money went.', 'Before the month ends.'],
       body: 'Budpoint is an iPhone app that shows what you’ve spent, what’s left and where it’s all going. Set up a budget in minutes, and when you pay for other people, only your share counts.',
-      cta: 'Try the beta',
+      cta: 'Get it free on the App Store',
       secondary: 'See how it works',
-      meta: 'For iPhone · iOS 17 or later · Free beta on TestFlight',
+      meta: 'For iPhone · iOS 17 or later · Free on the App Store',
     },
     chapters: [
       {
@@ -69,7 +69,7 @@ const copy = {
       { t: 'Widgets', d: 'See what’s left of your budget from the Home Screen, and log an expense, income or transfer in one tap.', i: 'grid' },
     ],
     pricingTitle: 'Simple pricing.',
-    pricingBody: 'Start free. Upgrade when you need more accounts, more people or iCloud sync. During the beta, you can try Pro without paying.',
+    pricingBody: 'Start free. Upgrade when you need more accounts, more people or iCloud sync.',
     plans: [
       { name: 'Free', price: '$0', per: '', note: 'Forever', features: ['2 accounts', '15 categories', '2 people for splits', '3 budgets per period', '3 savings goals', 'Recurring entries', 'Widgets'] },
       { name: 'Monthly', price: '$5.99', per: '/mo', note: '7-day free trial', features: ['Everything unlimited', 'iCloud backup & sync', 'Shared expenses', 'CSV import and export', 'Hours of work per expense', 'PDF report of what each person owes you'] },
@@ -78,33 +78,25 @@ const copy = {
     priceNote: 'Prices in US dollars on the US App Store. In other countries, the App Store shows the price for your region.',
     faqTitle: 'Questions',
     faq: [
-      { q: 'Can I use Budpoint yet?', a: 'Yes, it’s in beta. Get it free through TestFlight, Apple’s app for trying apps before they reach the App Store. If you’d rather wait for the final version, leave your email and we’ll let you know.' },
-      { q: 'Do I pay for Pro in the beta?', a: 'No. In TestFlight, purchases are test purchases and you aren’t charged. Once Budpoint is on the App Store, Pro is bought normally.' },
+      { q: 'Where do I get Budpoint?', a: 'On the App Store, for iPhone with iOS 17 or later. It’s free to download, and Pro is optional.' },
+      { q: 'How do I cancel Pro?', a: 'Pro is an App Store subscription, so Apple handles it. On your iPhone, go to Settings ▸ your name ▸ Subscriptions, choose Budpoint and cancel. You keep Pro until the end of the period you already paid for.' },
       { q: 'Does Budpoint connect to my bank?', a: 'No. Nothing asks for your bank password. Purchases come in through an Apple Pay Shortcuts automation, CSV import (Pro), or by hand.' },
       { q: 'Who can see my data?', a: 'Your finances live on your iPhone and, if you turn on iCloud sync (Pro), in your own private iCloud. If you sign in to share expenses, our servers keep only what sharing needs: your name and Budpoint code, your connections and the expenses you share. Anonymous usage stats never include financial data, and you can turn them off.' },
       { q: 'Can I use it with my partner or roommates?', a: 'Yes. Each person uses their own Budpoint and you send each other shared expenses with your Budpoint codes.' },
     ],
     ctaTitle: 'Try Budpoint today.',
-    ctaBody: 'The beta is free on TestFlight. Install it, use it, and tell us what you think.',
-    betaCta: 'Get the beta on TestFlight',
-    betaNote: 'It’s a beta: you may run into bugs, and Pro purchases are test purchases, so you won’t be charged.',
-    stepsTitle: 'How to join',
-    steps: ['Install TestFlight from the App Store on your iPhone.', 'Open the Budpoint invite on your iPhone and tap Accept.', 'Install Budpoint. Send feedback from TestFlight or write to support@budpoint.app.'],
-    waitTitle: 'Rather wait for the App Store version? Leave your email.',
-    email: 'you@email.com',
-    join: 'Join',
-    joining: 'Joining…',
-    ok: 'You’re on the list. We’ll be in touch.',
-    err: 'That email didn’t work. Try again in a few seconds.',
+    ctaBody: 'Budpoint is free on the App Store. Download it, set up your budget in minutes, and tell us what you think.',
+    storeCta: 'Download on the App Store',
+    storeNote: 'Questions or ideas? Write to support@budpoint.app.',
   },
   es: {
     hero: {
       eyebrow: 'Tus finanzas en tu iPhone',
       title: ['Descubre en qué se te va el dinero,', 'antes de que se acabe el mes.'],
       body: 'Budpoint es una app para iPhone que te dice cuánto llevas gastado, cuánto te queda y en qué se te va. Arma tu presupuesto en minutos y, si pagas por otros, solo cuenta lo que de verdad fue tuyo.',
-      cta: 'Prueba la beta',
+      cta: 'Descárgala gratis en la App Store',
       secondary: 'Mira cómo funciona',
-      meta: 'Para iPhone · iOS 17 o posterior · Beta gratis en TestFlight',
+      meta: 'Para iPhone · iOS 17 o posterior · Gratis en la App Store',
     },
     chapters: [
       {
@@ -147,7 +139,7 @@ const copy = {
       { t: 'Widgets', d: 'Ve cuánto te queda del presupuesto desde la pantalla de inicio, y registra un gasto, un ingreso o una transferencia con un toque.', i: 'grid' },
     ],
     pricingTitle: 'Precios claros.',
-    pricingBody: 'Empieza gratis. Cuando necesites más cuentas, más personas o sincronizar con iCloud, pásate a Pro. Durante la beta, pruébalo sin pagar nada.',
+    pricingBody: 'Empieza gratis. Cuando necesites más cuentas, más personas o sincronizar con iCloud, pásate a Pro.',
     plans: [
       { name: 'Gratis', price: '$0', per: '', note: 'Siempre gratis', features: ['2 cuentas', '15 categorías', '2 personas para dividir gastos', '3 presupuestos por periodo', '3 metas de ahorro', 'Pagos recurrentes', 'Widgets'] },
       { name: 'Mensual', price: '$59', per: 'MXN/mes', note: '7 días gratis para probar', features: ['Todo sin límites', 'Respaldo y sincronización en iCloud', 'Gastos compartidos', 'Importa CSV y estados de cuenta en PDF, exporta a CSV', 'Horas de trabajo por gasto', 'Reporte PDF de lo que te debe cada quien'] },
@@ -156,24 +148,16 @@ const copy = {
     priceNote: 'Precios en pesos mexicanos en la App Store de México. En otros países, la App Store muestra el precio de tu región.',
     faqTitle: 'Preguntas frecuentes',
     faq: [
-      { q: '¿Ya puedo usar Budpoint?', a: 'Sí, ya está en beta. Descárgala gratis con TestFlight, la app de Apple para probar apps antes de que lleguen al App Store. Si prefieres esperar la versión final, déjanos tu correo y te avisamos.' },
-      { q: '¿Pago Pro en la beta?', a: 'No. En TestFlight las compras son de prueba y no se te cobra nada. Cuando Budpoint llegue al App Store, Pro se compra de forma normal.' },
+      { q: '¿Dónde descargo Budpoint?', a: 'En la App Store, para iPhone con iOS 17 o posterior. Descargarla es gratis y Pro es opcional.' },
+      { q: '¿Cómo cancelo Pro?', a: 'Pro es una suscripción de la App Store, así que la administra Apple. En tu iPhone, ve a Ajustes ▸ tu nombre ▸ Suscripciones, elige Budpoint y cancela. Sigues con Pro hasta que termine el periodo que ya pagaste.' },
       { q: '¿Necesito conectar mi banco?', a: 'No, y nunca te vamos a pedir la contraseña de tu banco. Tus compras llegan con una automatización de Atajos para Apple Pay, con los correos de alerta de tu banco, importando un CSV o un PDF de tu banco (Pro), o las registras a mano.' },
       { q: '¿Quién puede ver mi información?', a: 'Tus finanzas se guardan en tu iPhone y, si activas la sincronización con iCloud (Pro), en tu propio iCloud privado. Si inicias sesión para compartir gastos, en nuestros servidores solo queda lo necesario para eso: tu nombre y tu código de Budpoint, tus conexiones y los gastos que compartes. Las estadísticas de uso son anónimas, nunca incluyen datos financieros y puedes apagarlas.' },
       { q: '¿Puedo usarlo con mi pareja o con mis roomies?', a: 'Sí. Cada quien tiene su Budpoint y se mandan los gastos compartidos con su código.' },
     ],
     ctaTitle: 'Pruébala desde hoy.',
-    ctaBody: 'La beta es gratis en TestFlight. Instálala, úsala y cuéntanos qué te parece.',
-    betaCta: 'Descarga la beta en TestFlight',
-    betaNote: 'Es una beta: puede tener errores, y las compras de Pro son de prueba, así que no se te cobra nada.',
-    stepsTitle: 'Cómo entrar',
-    steps: ['Instala TestFlight desde la App Store en tu iPhone.', 'Abre la invitación de Budpoint en tu iPhone y toca Aceptar.', 'Instala Budpoint. Mándanos comentarios desde TestFlight o escríbenos a support@budpoint.app.'],
-    waitTitle: '¿Prefieres esperar a la versión del App Store? Déjanos tu correo.',
-    email: 'tu@correo.com',
-    join: 'Avísame',
-    joining: 'Enviando…',
-    ok: '¡Listo! Ya estás en la lista. Pronto te escribimos.',
-    err: 'No pudimos registrar ese correo. Inténtalo otra vez en unos segundos.',
+    ctaBody: 'Budpoint es gratis en la App Store. Descárgala, arma tu presupuesto en minutos y cuéntanos qué te parece.',
+    storeCta: 'Descargar en la App Store',
+    storeNote: '¿Dudas o ideas? Escríbenos a support@budpoint.app.',
   },
 }
 
@@ -205,8 +189,6 @@ const chapterCompanions = [PeriodCard, BalanceCard, null, SplitMathCard]
 
 export default function Home() {
   const { lang } = useLanguage()
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   const c = copy[lang]
 
   // One pricing_view per page load, when the plans actually reach the screen
@@ -232,28 +214,6 @@ export default function Home() {
     document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus('err')
-      return
-    }
-    setStatus('sending')
-    try {
-      const res = await fetch('https://formspree.io/f/mnnvdwdy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'Budpoint Landing Page', language: lang, timestamp: new Date().toISOString() }),
-      })
-      setStatus(res.ok ? 'ok' : 'err')
-      track(res.ok ? 'waitlist_submit' : 'waitlist_error', { lang })
-      if (res.ok) setEmail('')
-    } catch {
-      setStatus('err')
-      track('waitlist_error', { lang })
-    }
-  }
-
   return (
     <div className="nb min-h-screen overflow-x-clip">
       {/* React hoists this into <head>; only the home page claims the root URL */}
@@ -274,7 +234,7 @@ export default function Home() {
             <p className="mt-6 max-w-[34rem] text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>{c.hero.body}</p>
           </Reveal>
           <Reveal delay={0.18} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <AccentButton href={TESTFLIGHT_URL} event={{ name: 'testflight_click', props: { placement: 'hero', lang } }}>
+            <AccentButton href={APP_STORE_URL} event={{ name: 'appstore_click', props: { placement: 'hero', lang } }}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="-mt-0.5"><path d={APPLE_LOGO} /></svg>
               {c.hero.cta}
             </AccentButton>
@@ -426,45 +386,15 @@ export default function Home() {
         <Reveal className="mx-auto max-w-6xl">
           <div className="relative overflow-hidden rounded-[28px] px-6 py-14 sm:px-12 sm:py-20" style={{ background: 'var(--cta-bg)', border: '1px solid var(--stroke)', color: '#F2F3F5' }}>
             <div className="nb-dots pointer-events-none absolute inset-0 opacity-40" style={{ ['--stroke' as string]: '#2A2D36' }} />
-            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
-              <div>
+            <div className="relative">
+              <div className="mx-auto max-w-xl text-center">
                 <h2 className="text-3xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl">{c.ctaTitle}</h2>
-                <p className="mt-4 max-w-md text-lg" style={{ color: '#9BA1AD' }}>{c.ctaBody}</p>
-                <div className="mt-8"><AccentButton href={TESTFLIGHT_URL} event={{ name: 'testflight_click', props: { placement: 'cta', lang } }}>{c.betaCta} ↗</AccentButton></div>
-                <p className="mt-4 max-w-md text-sm" style={{ color: '#9BA1AD' }}>{c.betaNote}</p>
-                <h3 className="mt-8 text-[15px] font-medium">{c.stepsTitle}</h3>
-                <ol className="mt-3 max-w-md space-y-2.5 text-sm" style={{ color: '#9BA1AD' }}>
-                  {c.steps.map((step, i) => (
-                    <li key={step} className="flex gap-3">
-                      <span className="nb-num grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold" style={{ background: '#23262E', color: '#C8F25A' }}>{i + 1}</span>
-                      <span className="pt-0.5">{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className="lg:border-l lg:pl-12" style={{ borderColor: '#2A2D36' }}>
-                <p className="mb-4 text-[15px] font-medium">{c.waitTitle}</p>
-                {status === 'ok' ? (
-                  <p className="text-lg font-medium" style={{ color: '#C8F25A' }}>{c.ok}</p>
-                ) : (
-                  <form onSubmit={submit} className="w-full min-w-0">
-                    <div className="flex flex-col gap-2 rounded-[22px] p-1.5 focus-within:ring-2 focus-within:ring-[#C8F25A] sm:flex-row sm:rounded-full" style={{ background: '#0D0E12', border: '1px solid #2A2D36' }}>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={e => { setEmail(e.target.value); if (status === 'err') setStatus('idle') }}
-                        placeholder={c.email}
-                        aria-label={c.email}
-                        className="min-w-0 flex-1 bg-transparent px-4 py-3 text-[16px] outline-none placeholder:text-[#5F6573] sm:py-0"
-                      />
-                      <button type="submit" disabled={status === 'sending'} className="rounded-full px-5 py-3 text-[15px] font-semibold disabled:opacity-60" style={{ background: '#23262E', color: '#F2F3F5' }}>
-                        {status === 'sending' ? c.joining : c.join}
-                      </button>
-                    </div>
-                    {status === 'err' && <p className="mt-3 pl-4 text-sm" style={{ color: '#FF9C7A' }}>{c.err}</p>}
-                  </form>
-                )}
+                <p className="mx-auto mt-4 max-w-md text-lg" style={{ color: '#9BA1AD' }}>{c.ctaBody}</p>
+                <div className="mt-8"><AccentButton href={APP_STORE_URL} event={{ name: 'appstore_click', props: { placement: 'cta', lang } }}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="-mt-0.5"><path d={APPLE_LOGO} /></svg>
+                  {c.storeCta}
+                </AccentButton></div>
+                <p className="mx-auto mt-4 max-w-md text-sm" style={{ color: '#9BA1AD' }}>{c.storeNote}</p>
               </div>
             </div>
           </div>

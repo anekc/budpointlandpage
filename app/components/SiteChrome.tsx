@@ -7,11 +7,12 @@ import { useTheme } from './ThemeContext'
 import { useLanguage } from './LanguageContext'
 import { track, type LandingEvent } from './track'
 
-export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/GZth4W4d'
+/** No country in the path: Apple redirects to the visitor's own App Store */
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6747272785'
 
 const chrome = {
-  en: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', blog: 'Blog', cta: 'Try the beta', support: 'Support', privacy: 'Privacy', terms: 'Terms' },
-  es: { features: 'Funciones', pricing: 'Precios', faq: 'Preguntas', blog: 'Blog', cta: 'Prueba la beta', support: 'Soporte', privacy: 'Privacidad', terms: 'Términos' },
+  en: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', blog: 'Blog', cta: 'Download', support: 'Support', privacy: 'Privacy', terms: 'Terms' },
+  es: { features: 'Funciones', pricing: 'Precios', faq: 'Preguntas', blog: 'Blog', cta: 'Descargar', support: 'Soporte', privacy: 'Privacidad', terms: 'Términos' },
 }
 
 export function AccentButton({ children, href, onClick, type, disabled, event }: {
@@ -68,7 +69,7 @@ export function SiteHeader() {
                 : <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />}
             </svg>
           </button>
-          <span className="ml-1 hidden sm:block"><AccentButton href={TESTFLIGHT_URL} event={{ name: 'testflight_click', props: { placement: 'header', lang } }}>{c.cta}</AccentButton></span>
+          <span className="ml-1 hidden sm:block"><AccentButton href={APP_STORE_URL} event={{ name: 'appstore_click', props: { placement: 'header', lang } }}>{c.cta}</AccentButton></span>
         </div>
       </div>
     </header>

@@ -144,7 +144,7 @@ const content: Record<'en' | 'es', LegalContent> = {
           <p>
             If you join the waitlist, we keep your email only to tell you when Budpoint launches, and you can ask us to remove
             it at any time. The site remembers your theme and language in your browser. We don’t use tracking cookies.
-            To know how many people visit and which buttons they use (for example, the TestFlight button), we use Vercel
+            To know how many people visit and which buttons they use (for example, the App Store button), we use Vercel
             Web Analytics. It doesn’t use cookies, we only see totals, and it never receives your waitlist email.
           </p>
         ),
@@ -347,7 +347,7 @@ const content: Record<'en' | 'es', LegalContent> = {
           <p>
             Si te unes a la lista de espera, guardamos tu correo solo para avisarte cuando salga Budpoint, y puedes pedirnos
             que lo borremos cuando quieras. El sitio recuerda en tu navegador el tema y el idioma que elegiste. No usamos
-            cookies de rastreo. Para saber cuántas personas nos visitan y qué botones usan (por ejemplo, el de TestFlight),
+            cookies de rastreo. Para saber cuántas personas nos visitan y qué botones usan (por ejemplo, el de la App Store),
             usamos Vercel Web Analytics. No usa cookies, nosotros solo vemos totales y nunca recibe el correo de la lista
             de espera.
           </p>

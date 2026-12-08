@@ -22,10 +22,12 @@ const spaceGrotesk = Space_Grotesk({
 
 const SITE_URL = "https://budpoint.app";
 const TITLE = "Budpoint: budgets and shared expenses for iPhone";
-const DESCRIPTION = "Track your spending, budgets and shared expenses on iPhone. Split a bill and only your share counts in your budget. Free beta on TestFlight.";
+const DESCRIPTION = "Track your spending, budgets and shared expenses on iPhone. Split a bill and only your share counts in your budget. Free on the App Store.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Safari on iPhone shows a banner to open or download the app
+  itunes: { appId: "6747272785" },
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["budget app", "expense tracker", "split expenses", "personal finance", "iPhone", "presupuesto", "gastos compartidos", "finanzas personales"],

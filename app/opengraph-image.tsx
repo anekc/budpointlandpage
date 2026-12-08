@@ -22,7 +22,7 @@ export default async function Image() {
           <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.05, color: '#9BA1AD' }}>Before the month ends.</div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 32, color: '#9BA1AD' }}>
-          <div style={{ display: 'flex', background: '#C8F25A', color: '#0D0E12', borderRadius: 999, padding: '10px 28px', fontWeight: 600 }}>Free beta on TestFlight</div>
+          <div style={{ display: 'flex', background: '#C8F25A', color: '#0D0E12', borderRadius: 999, padding: '10px 28px', fontWeight: 600 }}>Free on the App Store</div>
           For iPhone
         </div>
       </div>
