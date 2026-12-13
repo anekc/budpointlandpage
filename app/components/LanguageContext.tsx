@@ -1,48 +1,51 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { LANG_COOKIE, isLang, localePath, type Lang } from '../i18n'
 
-export type Lang = 'en' | 'es'
+export type { Lang }
 
 interface LanguageContextType {
     lang: Lang
+    /** Go to the same page in the other language and remember the choice */
     switchLang: () => void
+    /** A site path in the current language: href('/blog') is /es/blog on Spanish pages */
+    href: (path: string) => string
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-    const [lang, setLang] = useState<Lang>('en')
+function saveChoice(lang: Lang) {
+    // The middleware reads the cookie to send returning visitors to their language
+    document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`
+}
 
-    // ?lang= first (the app opens the legal pages in its own language), then the saved choice, then the browser language
+/** The language comes from the URL (/es/... or the bare English path), so the server renders it too. */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+    const pathname = usePathname()
+    const router = useRouter()
+
+    // Visitors from before /es saved their choice only in localStorage: hand it to the cookie once
     useEffect(() => {
-        const fromURL = new URLSearchParams(window.location.search).get('lang')
-        if (fromURL === 'en' || fromURL === 'es') {
-            setLang(fromURL)
-            return
-        }
         try {
-            const saved = localStorage.getItem('budpoint-lang')
-            if (saved === 'en' || saved === 'es') {
-                setLang(saved)
-                return
-            }
+            if (document.cookie.includes(`${LANG_COOKIE}=`)) return
+            const saved = localStorage.getItem(LANG_COOKIE)
+            if (isLang(saved)) saveChoice(saved)
         } catch {}
-        if (navigator.language.startsWith('es')) setLang('es')
     }, [])
 
-    useEffect(() => {
-        document.documentElement.lang = lang
-    }, [lang])
-
     const switchLang = () => {
-        const next = lang === 'en' ? 'es' : 'en'
-        setLang(next)
-        try { localStorage.setItem('budpoint-lang', next) } catch {}
+        const next: Lang = lang === 'en' ? 'es' : 'en'
+        saveChoice(next)
+        try { localStorage.setItem(LANG_COOKIE, next) } catch {}
+        router.push(localePath(next, pathname) + window.location.hash, { scroll: false })
     }
 
+    const href = (path: string) => localePath(lang, path)
+
     return (
-        <LanguageContext.Provider value={{ lang, switchLang }}>
+        <LanguageContext.Provider value={{ lang, switchLang, href }}>
             {children}
         </LanguageContext.Provider>
     )

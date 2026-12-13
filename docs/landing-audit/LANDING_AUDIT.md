@@ -34,7 +34,7 @@ Fecha: 14 de noviembre de 2026. Rama: `landing-audit` (sin publicar).
 | 15 | P1 | Accesibilidad | Algunas animaciones de listas (Hoy, Compartidos) no respetaban "reducir movimiento" y empezaban invisibles. | Corregido |
 | 16 | P1 | Analítica | La landing no mide nada: ni visitas ni clics en TestFlight. | Solo recomendación (§5); requiere tu aprobación |
 | 17 | P1 | Lista de espera | Formspree no filtra correos duplicados. No hay doble opt-in. | Pendiente de decisión (§6) |
-| 18 | P2 | SEO / idiomas | El servidor entrega todo el HTML en inglés y el idioma cambia en el cliente. No hay URL `/es` indexable ni `hreflang`. | Diferido |
+| 18 | P2 | SEO / idiomas | El servidor entrega todo el HTML en inglés y el idioma cambia en el cliente. No hay URL `/es` indexable ni `hreflang`. | Corregido (13 dic): `/es/...` se genera en español desde el servidor, con `hreflang`, canonical y sitemap por idioma (`app/i18n.ts`, `middleware.ts`) |
 | 19 | P2 | Código | Quedaron archivos sin uso: `Features.tsx`, `Pricing.tsx`, `Waitlist.tsx`, `Navbar.tsx`, `LazyVideo.tsx`, `public/app-preview.png` (vacío) y las carpetas de `screenshots`. | Diferido (limpieza) |
 | 20 | P2 | Legal | La política de privacidad dice que el respaldo de iCloud va "cifrado de extremo a extremo". En la app solo se cifran ciertos campos (§4). | **Propuesta de redacción, sin publicar** |
 

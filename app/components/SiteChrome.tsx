@@ -2,9 +2,10 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
 import { useTheme } from './ThemeContext'
+import { usePathname } from 'next/navigation'
 import { useLanguage } from './LanguageContext'
+import { stripLang } from '../i18n'
 import { track, type LandingEvent } from './track'
 
 /** No country in the path: Apple redirects to the visitor's own App Store */
@@ -39,8 +40,8 @@ export function AccentButton({ children, href, onClick, type, disabled, event }:
 
 export function SiteHeader() {
   const { isDark, toggleTheme } = useTheme()
-  const { lang, switchLang } = useLanguage()
-  const pathname = usePathname()
+  const { lang, switchLang, href } = useLanguage()
+  const pathname = stripLang(usePathname())
   const c = chrome[lang]
   const linkCls = (active: boolean) => active ? 'text-[var(--text)]' : 'hover:text-[var(--text)]'
 
@@ -48,15 +49,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50" style={{ background: 'var(--bg)', borderBottom: '1px solid var(--stroke)' }}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href={href('/')} className="flex items-center gap-2.5">
           <Image src="/logo.png" alt="" width={28} height={28} className="rounded-[8px]" />
           <span className="text-lg font-semibold tracking-tight">Budpoint</span>
         </Link>
         <nav className="hidden items-center gap-7 text-[15px] md:flex" style={{ color: 'var(--muted)' }}>
-          <Link href="/#features" className={linkCls(false)}>{c.features}</Link>
-          <Link href="/#pricing" className={linkCls(false)}>{c.pricing}</Link>
-          <Link href="/#faq" className={linkCls(false)}>{c.faq}</Link>
-          <Link href="/blog" className={linkCls(pathname.startsWith('/blog'))}>{c.blog}</Link>
+          <Link href={href('/#features')} className={linkCls(false)}>{c.features}</Link>
+          <Link href={href('/#pricing')} className={linkCls(false)}>{c.pricing}</Link>
+          <Link href={href('/#faq')} className={linkCls(false)}>{c.faq}</Link>
+          <Link href={href('/blog')} className={linkCls(pathname.startsWith('/blog'))}>{c.blog}</Link>
         </nav>
         <div className="flex items-center gap-1.5">
           <button onClick={() => { track('language_switch', { to: lang === 'en' ? 'es' : 'en' }); switchLang() }} className="h-9 rounded-full px-3 text-sm font-medium hover:bg-[var(--track)]" aria-label={lang === 'en' ? 'Cambiar a español' : 'Switch to English'}>
@@ -77,7 +78,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const { lang } = useLanguage()
+  const { lang, href } = useLanguage()
   const c = chrome[lang]
   return (
     <footer style={{ borderTop: '1px solid var(--stroke)' }}>
@@ -87,10 +88,10 @@ export function SiteFooter() {
           <span>© {new Date().getFullYear()} Budpoint</span>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/blog" className="hover:text-[var(--text)]">{c.blog}</Link>
-          <Link href="/support" className="hover:text-[var(--text)]">{c.support}</Link>
-          <Link href="/privacy" className="hover:text-[var(--text)]">{c.privacy}</Link>
-          <Link href="/terms" className="hover:text-[var(--text)]">{c.terms}</Link>
+          <Link href={href('/blog')} className="hover:text-[var(--text)]">{c.blog}</Link>
+          <Link href={href('/support')} className="hover:text-[var(--text)]">{c.support}</Link>
+          <Link href={href('/privacy')} className="hover:text-[var(--text)]">{c.privacy}</Link>
+          <Link href={href('/terms')} className="hover:text-[var(--text)]">{c.terms}</Link>
         </div>
       </div>
     </footer>

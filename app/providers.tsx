@@ -2,11 +2,12 @@
 
 import { ThemeProvider } from './components/ThemeContext'
 import { LanguageProvider } from './components/LanguageContext'
+import type { Lang } from './i18n'
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ lang, children }: { lang: Lang; children: React.ReactNode }) {
     return (
         <ThemeProvider>
-            <LanguageProvider>
+            <LanguageProvider lang={lang}>
                 {children}
             </LanguageProvider>
         </ThemeProvider>
