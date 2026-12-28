@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.icloud.com/shortcuts/168e59f0f1d447da9bfd5bb7cb72f561",
         permanent: false,
       },
+      {
+        // Bank alerts shortcut (same reasons as above)
+        source: "/alertas",
+        destination: "https://www.icloud.com/shortcuts/9761268a5a9c46efba3be1c06d5b601c",
+        permanent: false,
+      },
     ];
   },
 };
