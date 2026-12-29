@@ -8,7 +8,7 @@ const content: Record<'en' | 'es', LegalContent> = {
   en: {
     label: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: November 2026',
+    updated: 'Last updated: December 2026',
     intro: (
       <p>
         The short version: your finances live on your iPhone and in your own iCloud, encrypted. We only handle what’s needed
@@ -38,15 +38,20 @@ const content: Record<'en' | 'es', LegalContent> = {
       },
       {
         id: 'capture',
-        title: 'Apple Pay and bank email capture',
+        title: 'Apple Pay, bank notification and bank email capture',
         body: (
           <>
             <p>
-              If you set up the Apple Pay or bank email automations, they run in Apple’s Shortcuts app on your iPhone.
-              Shortcuts hands Budpoint only the fields the automation sends (such as amount, merchant and card), and the
-              purchase is saved on your device for you to confirm.
+              If you set up the Apple Pay, bank notification or bank email automations, they run in Apple’s Shortcuts app on
+              your iPhone.
             </p>
-            <p>Your emails and Wallet data never reach our servers. Budpoint never asks for your bank username or password.</p>
+            <ul>
+              <li><strong>Apple Pay:</strong> Shortcuts hands Budpoint only the fields the automation sends (such as amount, merchant and card).</li>
+              <li><strong>Bank notifications:</strong> the shortcut hands Budpoint the title and text of notifications from the apps you chose, and Budpoint reads them on your iPhone.</li>
+              <li><strong>Bank emails:</strong> Shortcuts hands Budpoint what your automation takes from the email.</li>
+            </ul>
+            <p>If it’s a purchase, or might be one, it’s saved on your device for you to confirm.</p>
+            <p>The content of your notifications, your emails and your Wallet data never reach our servers. Budpoint never asks for your bank username or password.</p>
           </>
         ),
       },
@@ -130,6 +135,7 @@ const content: Record<'en' | 'es', LegalContent> = {
             <ul>
               <li><strong>Apple:</strong> iCloud, Sign in with Apple, the App Store and Shortcuts.</li>
               <li><strong>Google Firebase:</strong> Authentication, Cloud Firestore, Cloud Functions and Cloud Messaging for the sharing features described above, and Analytics for the anonymous usage events. These servers may be located outside your country, including the United States.</li>
+              <li><strong>Frankfurter:</strong> provides the exchange rates used to convert expenses in other currencies. It only receives the date and the currency codes, never amounts or account data.</li>
               <li><strong>Formspree:</strong> stores the email you give us on this website to join the waitlist.</li>
               <li><strong>Vercel:</strong> hosts this website and counts its visits anonymously with Vercel Web Analytics.</li>
             </ul>
@@ -213,7 +219,7 @@ const content: Record<'en' | 'es', LegalContent> = {
   es: {
     label: 'Legal',
     title: 'Política de privacidad',
-    updated: 'Última actualización: noviembre de 2026',
+    updated: 'Última actualización: diciembre de 2026',
     intro: (
       <p>
         En pocas palabras: tus finanzas viven en tu iPhone y en tu propio iCloud, cifradas. Nosotros solo manejamos lo
@@ -243,15 +249,20 @@ const content: Record<'en' | 'es', LegalContent> = {
       },
       {
         id: 'capture',
-        title: 'Registro automático con Apple Pay y correos del banco',
+        title: 'Registro automático con Apple Pay, notificaciones y correos del banco',
         body: (
           <>
             <p>
-              Si configuras las automatizaciones de Apple Pay o de los correos de tu banco, estas corren en la app Atajos de
-              Apple, dentro de tu iPhone. Atajos le pasa a Budpoint solo los datos que envía la automatización (como el
-              monto, el comercio y la tarjeta), y la compra se guarda en tu dispositivo para que la confirmes.
+              Si configuras las automatizaciones de Apple Pay, de las notificaciones de tu banco o de sus correos, estas
+              corren en la app Atajos de Apple, dentro de tu iPhone.
             </p>
-            <p>Tus correos y los datos de tu Cartera nunca llegan a nuestros servidores. Budpoint nunca te pide el usuario ni la contraseña de tu banco.</p>
+            <ul>
+              <li><strong>Apple Pay:</strong> Atajos le pasa a Budpoint solo los datos que envía la automatización (como el monto, el comercio y la tarjeta).</li>
+              <li><strong>Notificaciones del banco:</strong> el atajo le pasa a Budpoint el título y el texto de las notificaciones de las apps que elegiste, y Budpoint los lee en tu iPhone.</li>
+              <li><strong>Correos del banco:</strong> Atajos le pasa a Budpoint lo que tu automatización toma del correo.</li>
+            </ul>
+            <p>Si es una compra, o podría serlo, se guarda en tu dispositivo para que la confirmes.</p>
+            <p>El contenido de tus notificaciones, tus correos y los datos de tu Cartera nunca llegan a nuestros servidores. Budpoint nunca te pide el usuario ni la contraseña de tu banco.</p>
           </>
         ),
       },
@@ -333,6 +344,7 @@ const content: Record<'en' | 'es', LegalContent> = {
             <ul>
               <li><strong>Apple:</strong> iCloud, Iniciar sesión con Apple, el App Store y Atajos.</li>
               <li><strong>Google Firebase:</strong> Authentication, Cloud Firestore, Cloud Functions y Cloud Messaging para las funciones de compartir que describimos arriba, y Analytics para las estadísticas de uso anónimas. Estos servidores pueden estar fuera de tu país, incluso en Estados Unidos.</li>
+              <li><strong>Frankfurter:</strong> nos da los tipos de cambio para convertir los gastos en otras monedas. Solo recibe la fecha y los códigos de moneda, nunca montos ni datos de tu cuenta.</li>
               <li><strong>Formspree:</strong> guarda el correo que nos dejas en este sitio para la lista de espera.</li>
               <li><strong>Vercel:</strong> aloja este sitio web y cuenta sus visitas de forma anónima con Vercel Web Analytics.</li>
             </ul>

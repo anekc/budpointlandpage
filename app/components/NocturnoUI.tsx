@@ -300,6 +300,44 @@ export function TransactionsCard({ lang }: { lang: Lang }) {
   )
 }
 
+/* ---------- Expense in another currency (mirrors the app's transaction form) ---------- */
+
+// Both languages use the same real rate (1 USD = 19.9220 MXN), each converting to its own market's currency
+const conversionCopy = {
+  en: { title: 'New expense', amount: 'Amount', spent: 200, from: 'MXN', converted: '10.04', to: 'USD', rate: 'rate 0.0502', account: 'Account', card: 'Credit card' },
+  es: { title: 'Nuevo gasto', amount: 'Monto', spent: 10, from: 'USD', converted: '199.22', to: 'MXN', rate: 'tasa 19.9220', account: 'Cuenta', card: 'Tarjeta de crédito' },
+}
+
+export function ConversionCard({ lang }: { lang: Lang }) {
+  const t = conversionCopy[lang]
+  return (
+    <div className="nb-card p-5" style={{ boxShadow: 'var(--shadow)' }}>
+      <div className="nb-label">{t.title}</div>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>{t.amount}</div>
+          <div className="nb-num text-[40px] leading-tight font-medium">{money.format(t.spent)}</div>
+        </div>
+        <span className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[15px] font-medium" style={{ border: '1px solid var(--stroke)' }}>
+          {t.from}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="opacity-60" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+        </span>
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl p-3.5" style={{ background: 'var(--track)' }}>
+        <div className="nb-num text-[15px]">
+          <span className="font-semibold">≈ ${t.converted} {t.to}</span>
+          <span style={{ color: 'var(--muted)' }}> · {t.rate}</span>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d="m4 20 1-4L16 5l3 3L8 19l-4 1Z" /></svg>
+      </div>
+      <div className="mt-3 flex justify-between gap-3 text-sm">
+        <span style={{ color: 'var(--muted)' }}>{t.account}</span>
+        <span className="font-medium">{t.card}</span>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- Spending by account ---------- */
 
 const accounts = [

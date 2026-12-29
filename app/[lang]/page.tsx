@@ -8,6 +8,7 @@ import {
   AccountSplitsCard,
   BalanceCard,
   BudgetCard,
+  ConversionCard,
   PeriodCard,
   SharedCard,
   SplitMathCard,
@@ -38,8 +39,8 @@ const copy = {
       {
         label: 'Transactions',
         title: 'Logging an expense takes seconds.',
-        body: 'Add it by hand in a few taps, or let it come in on its own: set up a Shortcuts automation once, and every Apple Pay purchase shows up in Budpoint, in the right account, waiting for you to confirm it.',
-        points: ['Income, expenses and transfers between your accounts', 'Fixed bills like rent or Spotify log themselves every period', 'Bank email alerts too: build a Shortcuts automation for your bank that pulls the amount and store from the email (in Apple Mail) and sends them to Budpoint', 'Pro: see how many hours of work each expense cost you'],
+        body: 'Add it by hand in a few taps, or let it come in on its own: set it up once, and purchases from your bank’s alerts or Apple Pay show up in Budpoint, waiting for you to confirm them.',
+        points: ['Income, expenses and transfers between your accounts', 'Fixed bills like rent or Spotify log themselves every period', 'Bank alerts: when your bank’s app notifies you about a purchase, Budpoint logs it, physical card and online included (iOS 27)', 'Spent in another currency? It converts to yours at that day’s rate', 'Pro: see how many hours of work each expense cost you'],
       },
       {
         label: 'Budgets & goals',
@@ -57,16 +58,17 @@ const copy = {
     howTitle: 'How Budpoint works.',
     how: [
       { t: 'Add your accounts', d: 'Checking, credit cards, cash. Enter today’s balance and you’re set. We never ask for your bank password.' },
-      { t: 'Log what comes and goes', d: 'By hand in a few taps, through Apple Pay with Shortcuts, or by importing a file from your bank (Pro).' },
+      { t: 'Log what comes and goes', d: 'By hand in a few taps, automatically from your bank’s alerts or Apple Pay, or by importing a file from your bank (Pro).' },
       { t: 'Understand your money', d: 'Your dashboard and budgets show what you’ve spent, what’s left and where to cut back.' },
     ],
     moreTitle: 'And the details you’ll use every day.',
     more: [
-      { t: 'Put Shortcuts to work', d: 'Set it up once and your Apple Pay purchases arrive on their own, ready to confirm. One automation covers all your cards.', i: 'bolt' },
+      { t: 'Purchases that log themselves', d: 'Set it up once with Apple’s Shortcuts. Purchases arrive from your bank’s alerts (iOS 27) or Apple Pay, ready to confirm.', i: 'bolt' },
       { t: 'Card settle-up', d: 'Pay off your cards from your own accounts, and log what friends pay you back, card by card. Every balance stays right.', i: 'scale' },
       { t: 'CSV import with drafts', d: 'Pro: don’t start from zero. Bring your history from a spreadsheet and review each row before it’s saved.', i: 'table' },
       { t: 'iCloud backup & sync', d: 'Pro: new phone? Sign in to iCloud and everything comes back. Your backup lives in your own private iCloud, not on our servers.', i: 'cloud' },
       { t: 'Widgets', d: 'See what’s left of your budget from the Home Screen, and log an expense, income or transfer in one tap.', i: 'grid' },
+      { t: 'Other currencies', d: 'Traveling, or splitting with someone abroad? Budpoint converts the expense at that day’s rate, keeps the original amount, and lets you match what your bank charged.', i: 'swap' },
     ],
     pricingTitle: 'Simple pricing.',
     pricingBody: 'Start free. Upgrade when you need more accounts, more people or iCloud sync.',
@@ -80,7 +82,8 @@ const copy = {
     faq: [
       { q: 'Where do I get Budpoint?', a: 'On the App Store, for iPhone with iOS 17 or later. It’s free to download, and Pro is optional.' },
       { q: 'How do I cancel Pro?', a: 'Pro is an App Store subscription, so Apple handles it. On your iPhone, go to Settings ▸ your name ▸ Subscriptions, choose Budpoint and cancel. You keep Pro until the end of the period you already paid for.' },
-      { q: 'Does Budpoint connect to my bank?', a: 'No. Nothing asks for your bank password. Purchases come in through an Apple Pay Shortcuts automation, CSV import (Pro), or by hand.' },
+      { q: 'Does Budpoint connect to my bank?', a: 'No. Nothing asks for your bank password. Purchases come in through your bank app’s alerts (iOS 27), Apple Pay, CSV import (Pro), or by hand.' },
+      { q: 'Which banks work with bank alerts?', a: 'Any bank whose app notifies you about purchases can work, in English or Spanish, but each bank words its alerts differently. If Budpoint isn’t sure about one, it asks you to review it. If yours isn’t recognized, write to us.' },
       { q: 'Who can see my data?', a: 'Your finances live on your iPhone and, if you turn on iCloud sync (Pro), in your own private iCloud. If you sign in to share expenses, our servers keep only what sharing needs: your name and Budpoint code, your connections and the expenses you share. Anonymous usage stats never include financial data, and you can turn them off.' },
       { q: 'Can I use it with my partner or roommates?', a: 'Yes. Each person uses their own Budpoint and you send each other shared expenses with your Budpoint codes.' },
     ],
@@ -108,8 +111,8 @@ const copy = {
       {
         label: 'Movimientos',
         title: 'Registra un gasto en segundos.',
-        body: 'Anótalo a mano en unos toques o deja que llegue solo: configuras una vez una automatización en Atajos y cada compra con Apple Pay aparece en Budpoint, en la cuenta correcta, esperando que la confirmes.',
-        points: ['Ingresos, gastos y transferencias entre tus cuentas', 'Pagos fijos, como la renta o Spotify, que se registran solos cada periodo', 'También los correos de tu banco: armas en Atajos una automatización para tu banco que tome el monto y el comercio del correo (en la app Mail de Apple) y los mande a Budpoint', 'Pro: ve cuántas horas de trabajo te costó cada gasto'],
+        body: 'Anótalo a mano en unos toques o deja que llegue solo: lo configuras una vez y las compras que te avisa tu banco, o que pagas con Apple Pay, aparecen en Budpoint esperando que las confirmes.',
+        points: ['Ingresos, gastos y transferencias entre tus cuentas', 'Pagos fijos, como la renta o Spotify, que se registran solos cada periodo', 'Alertas del banco: si la app de tu banco te avisa de una compra, Budpoint la anota, también con tarjeta física y en línea (iOS 27)', '¿Gastaste en otra moneda? Se convierte a la tuya con la tasa del día', 'Pro: ve cuántas horas de trabajo te costó cada gasto'],
       },
       {
         label: 'Presupuestos y metas',
@@ -127,16 +130,17 @@ const copy = {
     howTitle: 'Cómo funciona Budpoint.',
     how: [
       { t: 'Agrega tus cuentas', d: 'Tu débito, tus tarjetas, tu efectivo. Pones el saldo de hoy y listo. Nunca te pedimos la contraseña de tu banco.' },
-      { t: 'Registra lo que entra y sale', d: 'A mano en unos toques, con Apple Pay a través de Atajos, o importando un archivo de tu banco (Pro).' },
+      { t: 'Registra lo que entra y sale', d: 'A mano en unos toques, solo con las alertas de tu banco o Apple Pay, o importando un archivo de tu banco (Pro).' },
       { t: 'Entiende tu dinero', d: 'Tu Dashboard y tus presupuestos te dicen cuánto llevas, cuánto te queda y dónde conviene ajustar.' },
     ],
     moreTitle: 'Y los detalles que vas a usar todos los días.',
     more: [
-      { t: 'Aprovecha los Atajos', d: 'Lo configuras una vez y tus compras con Apple Pay llegan solas, listas para confirmar. Una sola automatización sirve para todas tus tarjetas.', i: 'bolt' },
+      { t: 'Compras que se anotan solas', d: 'Lo configuras una vez con Atajos de Apple. Tus compras llegan desde las alertas de tu banco (iOS 27) o Apple Pay, listas para confirmar.', i: 'bolt' },
       { t: 'Cuadre de tarjetas', d: 'Paga tus tarjetas desde tus cuentas y registra lo que otros te reponen, tarjeta por tarjeta. Así cada saldo queda correcto.', i: 'scale' },
       { t: 'Importa tu historial', d: 'Pro: no empieces de cero. Sube un CSV o el estado de cuenta en PDF de BBVA, Banamex, Banorte, Nu o Revolut, y revisa cada movimiento antes de guardarlo.', i: 'table' },
       { t: 'Respaldo en iCloud', d: 'Pro: ¿cambiaste de iPhone? Inicias sesión en iCloud y todo vuelve a su lugar. Tu respaldo vive en tu propio iCloud privado, no en nuestros servidores.', i: 'cloud' },
       { t: 'Widgets', d: 'Ve cuánto te queda del presupuesto desde la pantalla de inicio, y registra un gasto, un ingreso o una transferencia con un toque.', i: 'grid' },
+      { t: 'Otras monedas', d: '¿Viajas o divides gastos con alguien en otro país? Budpoint convierte el gasto con la tasa del día, guarda el monto original y te deja ajustarlo a lo que cobró tu banco.', i: 'swap' },
     ],
     pricingTitle: 'Precios claros.',
     pricingBody: 'Empieza gratis. Cuando necesites más cuentas, más personas o sincronizar con iCloud, pásate a Pro.',
@@ -150,7 +154,8 @@ const copy = {
     faq: [
       { q: '¿Dónde descargo Budpoint?', a: 'En la App Store, para iPhone con iOS 17 o posterior. Descargarla es gratis y Pro es opcional.' },
       { q: '¿Cómo cancelo Pro?', a: 'Pro es una suscripción de la App Store, así que la administra Apple. En tu iPhone, ve a Ajustes ▸ tu nombre ▸ Suscripciones, elige Budpoint y cancela. Sigues con Pro hasta que termine el periodo que ya pagaste.' },
-      { q: '¿Necesito conectar mi banco?', a: 'No, y nunca te vamos a pedir la contraseña de tu banco. Tus compras llegan con una automatización de Atajos para Apple Pay, con los correos de alerta de tu banco, importando un CSV o un PDF de tu banco (Pro), o las registras a mano.' },
+      { q: '¿Necesito conectar mi banco?', a: 'No, y nunca te vamos a pedir la contraseña de tu banco. Tus compras llegan con las alertas de la app de tu banco (iOS 27), con Apple Pay, importando un CSV o un PDF de tu banco (Pro), o las registras a mano.' },
+      { q: '¿Con qué bancos funcionan las alertas?', a: 'Puede funcionar con cualquier banco cuya app te avise de tus compras, en español o en inglés, pero cada banco escribe sus avisos a su manera. Si Budpoint no está seguro de uno, te pide que lo revises. Si el tuyo no se reconoce, escríbenos.' },
       { q: '¿Quién puede ver mi información?', a: 'Tus finanzas se guardan en tu iPhone y, si activas la sincronización con iCloud (Pro), en tu propio iCloud privado. Si inicias sesión para compartir gastos, en nuestros servidores solo queda lo necesario para eso: tu nombre y tu código de Budpoint, tus conexiones y los gastos que compartes. Las estadísticas de uso son anónimas, nunca incluyen datos financieros y puedes apagarlas.' },
       { q: '¿Puedo usarlo con mi pareja o con mis roomies?', a: 'Sí. Cada quien tiene su Budpoint y se mandan los gastos compartidos con su código.' },
     ],
@@ -166,6 +171,7 @@ const icons: Record<string, string> = {
   scale: 'M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7ZM8 21h8',
   table: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm0 5h18M9 10v11',
   cloud: 'M7 18a4 4 0 0 1-.9-7.9A5 5 0 0 1 15.9 8 4.5 4.5 0 0 1 17 18H7Zm5-7v5m0 0-2-2m2 2 2-2',
+  swap: 'M4 8h16m0 0-4-4m4 4-4 4M20 16H4m0 0 4-4m-4 4 4 4',
   grid: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm12.5 0v7M13 16.5h7',
 }
 
@@ -274,6 +280,7 @@ export default function Home() {
               <Reveal delay={0.1} className={`mx-auto w-full max-w-[420px] space-y-3 ${flip ? 'lg:order-1' : ''}`}>
                 {Companion && <Companion lang={lang} />}
                 <Card lang={lang} />
+                {Card === TransactionsCard && <ConversionCard lang={lang} />}
               </Reveal>
             </div>
           )
