@@ -300,39 +300,58 @@ export function TransactionsCard({ lang }: { lang: Lang }) {
   )
 }
 
-/* ---------- Expense in another currency (mirrors the app's transaction form) ---------- */
+/* ---------- Expense in another currency (the top of the app's New Transaction form) ---------- */
 
 // Both languages use the same real rate (1 USD = 19.9220 MXN), each converting to its own market's currency
 const conversionCopy = {
-  en: { title: 'New expense', amount: 'Amount', spent: 200, from: 'MXN', converted: '10.04', to: 'USD', rate: 'rate 0.0502', account: 'Account', card: 'Credit card' },
-  es: { title: 'Nuevo gasto', amount: 'Monto', spent: 10, from: 'USD', converted: '199.22', to: 'MXN', rate: 'tasa 19.9220', account: 'Cuenta', card: 'Tarjeta de crédito' },
+  en: { save: 'Save', title: 'New Transaction', types: ['Income', 'Expenses', 'Transfer'], amount: 'Amount', spent: '200.00', code: 'MXN', converted: '≈ $10.04 · rate 0.0502', work: '≈ 19min of work' },
+  es: { save: 'Guardar', title: 'Nueva Transacción', types: ['Ingresos', 'Gastos', 'Transferencia'], amount: 'Monto', spent: '10.00', code: 'USD', converted: '≈ $199.22 · tasa 19.9220', work: '≈ 1h 3min de trabajo' },
 }
+
+// SF-symbol-like glyphs: arrow.up, arrow.down, arrow.left.arrow.right
+const TYPE_ICONS = ['M12 20V4m-6 6 6-6 6 6', 'M12 4v16m-6-6 6 6 6-6', 'M8 3 4 7l4 4M4 7h16M16 13l4 4-4 4m4-4H4']
 
 export function ConversionCard({ lang }: { lang: Lang }) {
   const t = conversionCopy[lang]
+  // iOS draws the title and the Save button in the system font, not in Space Grotesk
+  const system = { fontFamily: '-apple-system, BlinkMacSystemFont, system-ui, sans-serif' }
   return (
-    <div className="nb-card p-5" style={{ boxShadow: 'var(--shadow)' }}>
-      <div className="nb-label">{t.title}</div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <div>
-          <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>{t.amount}</div>
-          <div className="nb-num text-[40px] leading-tight font-medium">{money.format(t.spent)}</div>
+    <div className="px-4 pt-4 pb-9" style={{ background: 'var(--bg)', border: '1px solid var(--stroke)', borderRadius: 32, boxShadow: 'var(--shadow)' }}>
+      <div className="flex justify-end">
+        <span className="rounded-full px-4 py-2.5 text-[17px] leading-6 font-medium" style={{ ...system, background: 'var(--card)', border: '1px solid var(--stroke)', color: 'var(--accent-text)', boxShadow: 'var(--shadow)' }}>{t.save}</span>
+      </div>
+      <div className="mt-3 text-[34px] leading-[41px] font-bold tracking-[-0.01em]" style={system}>{t.title}</div>
+
+      <div className="mt-3 grid grid-cols-3 rounded-[20px] p-1" style={{ background: 'var(--card)', border: '1px solid var(--stroke)' }}>
+        {t.types.map((label, i) => (
+          <span
+            key={label}
+            className="flex h-[38px] items-center justify-center gap-1 rounded-[10px] text-xs font-medium whitespace-nowrap sm:gap-1.5 sm:text-sm"
+            style={i === 1 ? { background: 'var(--accent)', color: 'var(--on-accent)' } : { color: 'var(--muted)' }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d={TYPE_ICONS[i]} /></svg>
+            {label}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-10 flex flex-col items-center">
+        <div className="text-[13px] font-medium tracking-[0.05em] uppercase" style={{ color: 'var(--muted)' }}>
+          {t.amount} <span className="font-bold" style={{ color: 'var(--expense)' }}>*</span>
         </div>
-        <span className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[15px] font-medium" style={{ border: '1px solid var(--stroke)' }}>
-          {t.from}
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="opacity-60" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+        <div className="nb-num mt-3 text-[60px] leading-[76px] font-medium">{t.spent}</div>
+        <span className="mt-2 flex h-8 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold" style={{ background: 'var(--card)', border: '1px solid var(--stroke)' }}>
+          {t.code}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="opacity-60" aria-hidden><path d="m4 8 8 8 8-8" /></svg>
         </span>
-      </div>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl p-3.5" style={{ background: 'var(--track)' }}>
-        <div className="nb-num text-[15px]">
-          <span className="font-semibold">≈ ${t.converted} {t.to}</span>
-          <span style={{ color: 'var(--muted)' }}> · {t.rate}</span>
+        <div className="mt-3.5 flex items-center gap-3.5 text-[13px]" style={{ color: 'var(--muted)' }}>
+          <span className="tabular-nums">{t.converted}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent-text)" aria-hidden><path d="m2 22 1.6-5.2L16 4.4 19.6 8 7.2 20.4 2 22ZM17.4 3l1.3-1.3a1.8 1.8 0 0 1 2.5 0l1.1 1.1a1.8 1.8 0 0 1 0 2.5L21 6.6 17.4 3Z" /></svg>
         </div>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d="m4 20 1-4L16 5l3 3L8 19l-4 1Z" /></svg>
-      </div>
-      <div className="mt-3 flex justify-between gap-3 text-sm">
-        <span style={{ color: 'var(--muted)' }}>{t.account}</span>
-        <span className="font-medium">{t.card}</span>
+        <div className="mt-3 flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--muted)' }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 2h14M5 22h14M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4" /></svg>
+          {t.work}
+        </div>
       </div>
     </div>
   )
