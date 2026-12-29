@@ -206,6 +206,9 @@ const tagStyle = {
   category: { background: 'var(--income-bg)', color: 'var(--income)' },
 }
 
+// Same symmetric hourglass the app uses for time cost
+const HOURGLASS = 'M5 2h14M5 22h14M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4'
+
 /** Pro: how long you worked for an expense. Monthly income over monthly work hours:
  *  192 in Mexico (the legal maximum), ~173 in the US (40 h × 52 weeks / 12). */
 const HOURS_PER_MONTH: Money = { es: 192, en: 173.33 }
@@ -216,7 +219,7 @@ function WorkTime({ amount, lang }: { amount: number; lang: Lang }) {
   const label = h ? `${h}h ${minutes % 60}min` : `${minutes}min`
   return (
     <span className="nb-num inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium" style={{ background: 'color-mix(in srgb, #F2A93B 18%, transparent)', color: 'color-mix(in srgb, #F2A93B 75%, var(--text))' }}>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M9 4h6a1 1 0 0 1 1 1v2h3a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2h3V5a1 1 0 0 1 1-1Zm1 3h4V6h-4v1ZM3 14h7v1h4v-1h7v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4Z" /></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={HOURGLASS} /></svg>
       {label}
     </span>
   )
@@ -305,7 +308,7 @@ export function TransactionsCard({ lang }: { lang: Lang }) {
 // Both languages use the same real rate (1 USD = 19.9220 MXN), each converting to its own market's currency
 const conversionCopy = {
   en: { save: 'Save', title: 'New Transaction', types: ['Income', 'Expenses', 'Transfer'], amount: 'Amount', spent: '200.00', code: 'MXN', converted: '≈ $10.04 · rate 0.0502', work: '≈ 19min of work' },
-  es: { save: 'Guardar', title: 'Nueva Transacción', types: ['Ingresos', 'Gastos', 'Transferencia'], amount: 'Monto', spent: '10.00', code: 'USD', converted: '≈ $199.22 · tasa 19.9220', work: '≈ 1h 3min de trabajo' },
+  es: { save: 'Guardar', title: 'Nueva Transacción', types: ['Ingresos', 'Gastos', 'Transferencia'], amount: 'Monto', spent: '10.00', code: 'USD', converted: '≈ $199.22 · tasa 19.9220', work: '≈ 55min de trabajo' },
 }
 
 // SF-symbol-like glyphs: arrow.up, arrow.down, arrow.left.arrow.right
@@ -349,7 +352,7 @@ export function ConversionCard({ lang }: { lang: Lang }) {
           <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent-text)" aria-hidden><path d="m2 22 1.6-5.2L16 4.4 19.6 8 7.2 20.4 2 22ZM17.4 3l1.3-1.3a1.8 1.8 0 0 1 2.5 0l1.1 1.1a1.8 1.8 0 0 1 0 2.5L21 6.6 17.4 3Z" /></svg>
         </div>
         <div className="mt-3 flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--muted)' }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 2h14M5 22h14M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4" /></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={HOURGLASS} /></svg>
           {t.work}
         </div>
       </div>
